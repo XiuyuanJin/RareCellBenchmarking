@@ -13,7 +13,7 @@ This repository contains analysis scripts for benchmarking existing rare cell de
 
 For detailed installation instructions for each rare cell detection method, please refer to its original publication and accompanying software documentation.
 
-### 4.1 aKNNO
+### 1 aKNNO
 - GitHub repository: https://github.com/liuqivandy/aKNNO
 - Script: `code/run_methods/run_aKNNO.R`
 
@@ -31,8 +31,7 @@ For detailed installation instructions for each rare cell detection method, plea
 Install the required R packages from CRAN.
 
 ```r
-install.packages(c("Seurat", "Matrix", "ggplot2", "dplyr",
-                   "tidyr", "RANN", "devtools"))
+install.packages(c("Seurat", "Matrix", "ggplot2", "dplyr", "tidyr", "RANN", "devtools"))
 ```
 
 Install aKNNO from its official GitHub repository.
@@ -53,9 +52,7 @@ packageVersion("Seurat")
 
 #### Reference
 
-Li et al. (2024). aKNNO: single-cell and spatial transcriptomics
-clustering with an optimized adaptive k-nearest neighbor graph.
-Genome Biology.
+Li et al. (2024). aKNNO: single-cell and spatial transcriptomics clustering with an optimized adaptive k-nearest neighbor graph. Genome Biology.
 
 
 ## Execution
@@ -78,9 +75,7 @@ The script accepts four positional arguments.
 The example corresponds to the first downsampling replicate of the
 PBMC3k dataset with a target rare-cell proportion of 5%.
 
-
 ## Expected outputs
-
 Three CSV files are generated in `output/{SampleID}/aKNNO/`.
 
 | Output file | Description |
@@ -98,6 +93,3 @@ output/PBMC3k/aKNNO/
 └── memory_Naive.0.05.1.csv
 ```
 
-## Demo
-
-To use your own data, adapt the example code and update the input and output paths accordingly.
