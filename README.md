@@ -1,4 +1,4 @@
-# RareCellBenchmarking
+# Benchmarking Rare Cell Detection Methods in scRNA-seq Data
 
 Code for **“A systematic benchmark and practical guide for rare-cell detection in single-cell RNA-seq data.”**
 
@@ -6,18 +6,22 @@ This repository contains analysis scripts for benchmarking existing rare cell de
 
 ## Software requirements
 
+The benchmarking analyses were performed using the following software versions.
+
 - R version 4.2.3
 - Python version 3.9
 
 ## Installation
 
-For detailed installation instructions for each rare cell detection method, please refer to its original publication and accompanying software documentation.
+Installation instructions and software dependencies for each method are provided below. For additional details, please refer to the original publications and accompanying software documentation.
 
-### 1 aKNNO
+### 1. aKNNO
+
 - GitHub repository: https://github.com/liuqivandy/aKNNO
 - Script: `code/03_run_methods/run_aKNNO.R`
 
 #### Software dependencies
+
 - R (>= 4.0)
 - Seurat
 - Matrix (>= 1.2)
@@ -28,6 +32,7 @@ For detailed installation instructions for each rare cell detection method, plea
 - devtools (for installation)
 
 #### Installation
+
 Install the required R packages from CRAN.
 
 ```r
@@ -42,18 +47,30 @@ devtools::install_github("liuqivandy/aKNNO")
 
 #### Reference
 
-Li et al. (2024). aKNNO: single-cell and spatial transcriptomics clustering with an optimized adaptive k-nearest neighbor graph. Genome Biology.
+Li et al. (2024). aKNNO: single-cell and spatial transcriptomics clustering with an optimized adaptive k-nearest neighbor graph. *Genome Biology*.
+
+
+### 2 CellSIUS
+
+#### Software dependencies
+
+
+#### Installation
+
+
+#### Reference
+
+
+
+
+
 
 
 ## Execution
 
-Run the following command from the project root directory.
+Before running the scripts, update any hard-coded working directory paths to match the project root directory on your local system.
 
-```bash
-Rscript code/run_methods/run_aKNNO.R PBMC3k Naive 0.05 1
-```
-
-The script accepts four positional arguments.
+Each method is executed using four positional arguments.
 
 | Argument | Description | Example |
 |----------|-------------|---------|
@@ -62,11 +79,25 @@ The script accepts four positional arguments.
 | PrecRare | Target rare-cell proportion | 0.05 |
 | DatasetID | Downsampling replicate identifier | 1 |
 
-The example corresponds to the first downsampling replicate of the
-PBMC3k dataset with a target rare-cell proportion of 5%.
+The experiment identifier is constructed as `{Celltype}.{PrecRare}.{DatasetID}`.
+
+### Example
+
+Run the following command from the project root directory to execute aKNNO.
+
+```bash
+Rscript code/run_methods/run_aKNNO.R PBMC3k Naive 0.05 1
+```
+
+This example corresponds to the first downsampling replicate of the PBMC3k dataset with naive CD4 T cells as the target population at a rare-cell proportion of 5%.
 
 ## Expected outputs
-Three CSV files are generated in `output/{SampleID}/aKNNO/`.
+
+For each benchmarking dataset, the output files are saved in the following directory.
+
+```text
+output/{SampleID}/{Method}/
+```
 
 | Output file | Description |
 |-------------|-------------|
@@ -74,7 +105,7 @@ Three CSV files are generated in `output/{SampleID}/aKNNO/`.
 | `runtime_{experimentID}.csv` | Runtime in minutes |
 | `memory_{experimentID}.csv` | Peak resident memory usage in GiB |
 
-Example output files:
+For example, running aKNNO using the command above generates the following files.
 
 ```text
 output/PBMC3k/aKNNO/
@@ -82,4 +113,6 @@ output/PBMC3k/aKNNO/
 ├── runtime_Naive.0.05.1.csv
 └── memory_Naive.0.05.1.csv
 ```
+
+Peak resident memory usage is obtained from the `VmHWM` field of `/proc/self/status`.
 
