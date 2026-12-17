@@ -15,7 +15,7 @@ The benchmarking analyses were performed using the following software versions.
 
 Installation instructions and software dependencies for each method are provided below. For additional details, please refer to the original publications and accompanying software documentation.
 
-### 1. aKNNO
+### 1 aKNNO
 
 - GitHub repository: https://github.com/liuqivandy/aKNNO
 - Script: `code/03_run_methods/run_aKNNO.R`
@@ -61,9 +61,96 @@ Li et al. (2024). aKNNO: single-cell and spatial transcriptomics clustering with
 #### Reference
 
 
+### 3 CIARA
+
+#### Software dependencies
 
 
+#### Installation
 
+
+#### Reference
+
+### 4 EDGE
+
+#### Software dependencies
+
+
+#### Installation
+
+
+#### Reference
+
+### 5 GiniClust3
+
+#### Software dependencies
+
+
+#### Installation
+
+
+#### Reference
+
+### 6 RaceID2
+
+#### Software dependencies
+
+
+#### Installation
+
+
+#### Reference
+
+### 7 RaceID3
+
+#### Software dependencies
+
+
+#### Installation
+
+
+#### Reference
+
+### 8 RareQ
+
+#### Software dependencies
+
+
+#### Installation
+
+
+#### Reference
+
+
+### 9 SCA
+
+#### Software dependencies
+
+
+#### Installation
+
+
+#### Reference
+
+### 10 scCAD
+
+#### Software dependencies
+
+
+#### Installation
+
+
+#### Reference
+
+### 11 SCISSORS
+
+#### Software dependencies
+
+
+#### Installation
+
+
+#### Reference
 
 
 ## Execution
