@@ -392,6 +392,15 @@ Install the required Python packages using pip.
 python -m pip install h5py networkx numpy pandas python-louvain scanpy scikit-learn scipy tqdm
 ```
 
+#### Sensitivity analysis
+
+```bash
+for h in 0.01 0.02 0.03 0.04 0.05
+do
+    python code.for.benchmarking/04_run_methods/run_scCAD_benchmarkdata.py PBMC3k Naive 0.05 1 "$h"
+done
+```
+
 #### Reference
 
 Xu et al. (2024). scCAD: Cluster decomposition-based anomaly detection for rare cell identification in single-cell expression data. *Nature Communications*.
