@@ -15,7 +15,7 @@ The benchmarking analyses were performed using the following software versions.
 
 Installation instructions and software dependencies for each method are provided below. For additional details, please refer to the original publications and accompanying software documentation.
 
-### 1 aKNNO
+### 1. aKNNO
 
 - GitHub repository: https://github.com/liuqivandy/aKNNO
 - Script: `code/03_run_methods/run_aKNNO_benchmarkdata.R`
@@ -49,7 +49,7 @@ devtools::install_github("liuqivandy/aKNNO")
 Li et al. (2024). aKNNO: single-cell and spatial transcriptomics clustering with an optimized adaptive k-nearest neighbor graph. *Genome Biology*.
 
 
-### 2 CellSIUS
+### 2. CellSIUS
 
 - GitHub repository: https://github.com/Novartis/CellSIUS
 - Script: `code/03_run_methods/run_CellSIUS_benchmarkdata.R`
@@ -90,7 +90,7 @@ sudo apt-get install mcl
 
 Wegmann et al. (2019). CellSIUS provides sensitive and specific detection of rare cell populations from complex single-cell RNA-seq data. *Genome Biology*.
 
-### 3 CIARA
+### 3. CIARA
 
 - GitHub repository: https://github.com/ScialdoneLab/CIARA
 - Script: `code/03_run_methods/run_CIARA_benchmarkdata.R`
@@ -122,11 +122,11 @@ install.packages("CIARA")
 
 Lubatti et al. (2023). CIARA: a cluster-independent algorithm for identifying markers of rare cell types from single-cell sequencing data. *Development*.
 
-### 4 EDGE
+### 4. EDGE
 
 - GitHub repository: https://github.com/shawnstat/EDGE
 - Script: `code/03_run_methods/run_EDGE_benchmarkdata.R`
-- 
+
 #### Software dependencies
 
 - R
@@ -157,7 +157,7 @@ devtools::install_github("shawnstat/EDGE")
 
 Sun et al. (2020). Ensemble dimensionality reduction and feature gene extraction for single-cell RNA-seq data. *Nature Communications*.
 
-### 5 GiniClust3
+### 5. GiniClust3
 
 - GitHub repository: https://github.com/rdong08/GiniClust3
 - Script: `code/03_run_methods/run_GiniClust3_benchmarkdata.py`
@@ -181,80 +181,259 @@ Sun et al. (2020). Ensemble dimensionality reduction and feature gene extraction
 Install the required Python packages using pip.
 
 ```bash
-python pip install numpy pandas scipy scikit-learn statsmodels anndata scanpy igraph louvain leidenalg
+python -m pip install numpy pandas scipy scikit-learn statsmodels anndata scanpy igraph louvain leidenalg
 ```
 
 Install GiniClust3 from PyPI.
 
 ```bash
-python pip install giniclust3
+python -m pip install giniclust3
 ```
 
 #### Reference
 
 Dong and Yuan (2020). GiniClust3: a fast and memory-efficient tool for rare cell type identification. *BMC Bioinformatics*.
 
-### 6 RaceID2
+### 6. RaceID2
+
+- GitHub repository: https://github.com/dgrun/StemID
+- Script: `code/03_run_methods/run_RaceID2_benchmarkdata.R`
 
 #### Software dependencies
 
+- R
+- Seurat
+- tsne
+- pheatmap
+- MASS
+- cluster
+- mclust
+- flexmix
+- lattice
+- fpc
+- amap
+- RColorBrewer
+- locfit
+- vegan
 
 #### Installation
 
+Install the required R packages from CRAN.
+
+```r
+install.packages(c("Seurat", "tsne", "pheatmap", "MASS", "cluster", "mclust", "flexmix", "lattice", "fpc", "amap", "RColorBrewer", "locfit", "vegan"))
+```
+
+Download and extract the RaceID2 source code from its official GitHub repository.
+
+```bash
+wget https://github.com/dgrun/StemID/archive/refs/heads/master.zip -O StemID-master.zip
+unzip StemID-master.zip
+```
+
+The benchmarking script loads the RaceID2 source code using the following command.
+
+```r
+source("StemID-master/RaceID2_StemID_class.R")
+```
 
 #### Reference
 
-### 7 RaceID3
+Grün et al. (2016). De Novo Prediction of Stem Cell Identity using Single-Cell Transcriptome Data. *Cell Stem Cell*.
+
+### 7. RaceID3
+
+- GitHub repository: https://github.com/dgrun/RaceID3_StemID2
+- Script: `code/03_run_methods/run_RaceID3_benchmarkdata.R`
 
 #### Software dependencies
 
+- R
+- Seurat
+- tsne
+- pheatmap
+- MASS
+- cluster
+- mclust
+- flexmix
+- lattice
+- fpc
+- amap
+- RColorBrewer
+- locfit
+- vegan
+- Rtsne
+- randomForest
+- scran
+- DESeq2
 
 #### Installation
 
+Install the required R packages from CRAN.
+
+```r
+install.packages(c("Seurat", "tsne", "pheatmap", "MASS", "cluster", "mclust", "flexmix", "lattice", "fpc", "amap", "RColorBrewer", "locfit", "vegan", "Rtsne", "randomForest", "BiocManager"))
+```
+
+Download and extract the RaceID3 source code from its official GitHub repository.
+
+```bash
+wget https://github.com/dgrun/RaceID3_StemID2/archive/refs/heads/master.zip -O RaceID3_StemID2-master.zip
+unzip RaceID3_StemID2-master.zip
+```
+
+The benchmarking script loads the RaceID3 source code using the following command.
+
+```r
+source("RaceID3_StemID2-master/RaceID3_StemID2_class.R")
+```
 
 #### Reference
 
-### 8 RareQ
+Herman et al. (2018). FateID infers cell fate bias in multipotent progenitors from single-cell RNA-seq data. *Nature Methods*.
+
+### 8. RareQ
+
+- GitHub repository: https://github.com/fabotao/RareQ
+- Script: `code/03_run_methods/run_RareQ_benchmarkdata.R`
 
 #### Software dependencies
 
+- R (>= 4.0.0)
+- Seurat (>= 4.0.2)
+- SeuratObject
+- Rcpp (>= 0.11.0)
+- RcppArmadillo
 
 #### Installation
 
+Install the required R packages from CRAN.
+
+```r
+install.packages(c("Seurat", "SeuratObject", "Rcpp", "RcppArmadillo", "devtools"))
+```
+
+Install RareQ from its official GitHub repository.
+
+```r
+devtools::install_github("fabotao/RareQ")
+```
 
 #### Reference
 
+Fa et al. (2026). Cell neighborhood topology directs rare cell population identification. *Nature Communications*.
 
-### 9 SCA
+### 9. SCA
+
+- GitHub repository: https://github.com/bendemeo/shannonca
+- Script: `code/03_run_methods/run_SCA_benchmarkdata.py`
 
 #### Software dependencies
 
+- Python 3.9 (used in this benchmark)
+- numpy
+- pandas
+- scipy
+- scikit-learn
+- matplotlib
+- seaborn
+- anndata
+- scanpy
+- igraph
+- leidenalg
 
 #### Installation
 
+Install the required Python packages using pip.
+
+```bash
+python -m pip install numpy pandas scipy scikit-learn matplotlib seaborn anndata scanpy igraph leidenalg
+```
+
+Install SCA from PyPI.
+
+```bash
+python -m pip install shannonca
+```
 
 #### Reference
 
-### 10 scCAD
+DeMeo and Berger (2023). SCA: recovering single-cell heterogeneity through information-based dimensionality reduction. *Genome Biology*.
+
+### 10. scCAD
+
+- GitHub repository: https://github.com/xuyp-csu/scCAD
+- Script: `code/03_run_methods/run_scCAD_benchmarkdata.py`
 
 #### Software dependencies
 
+- Python 3.9 (used in this benchmark)
+- h5py
+- networkx
+- numpy
+- pandas
+- python-louvain
+- scanpy
+- scikit-learn
+- scipy
+- tqdm
 
 #### Installation
 
+Download the scCAD source code from its official GitHub repository.
+
+```bash
+git clone https://github.com/xuyp-csu/scCAD.git
+```
+
+Install the required Python packages using pip.
+
+```bash
+python -m pip install h5py networkx numpy pandas python-louvain scanpy scikit-learn scipy tqdm
+```
 
 #### Reference
 
-### 11 SCISSORS
+Xu et al. (2024). scCAD: Cluster decomposition-based anomaly detection for rare cell identification in single-cell expression data. *Nature Communications*.
+
+### 11. SCISSORS
+
+- GitHub repository: https://github.com/jr-leary7/SCISSORS
+- Script: `code/03_run_methods/run_SCISSORS_benchmarkdata.R`
 
 #### Software dependencies
 
+- R
+- Seurat
+- SeuratObject
+- magrittr
+- cluster
+- SingleCellExperiment
+- Matrix
+- matrixStats
+- dplyr
+- ggplot2
+- foreach
+- doParallel
+- future
 
 #### Installation
 
+Install the required R packages from CRAN.
+
+```r
+install.packages(c("Seurat", "SeuratObject", "magrittr", "cluster", "Matrix", "matrixStats", "dplyr", "ggplot2", "foreach", "doParallel", "future", "BiocManager", "remotes"))
+```
+
+Install SCISSORS from its official GitHub repository.
+
+```r
+remotes::install_github("jr-leary7/SCISSORS")
+```
 
 #### Reference
 
+Leary et al. (2023). Sub-Cluster Identification through Semi-Supervised Optimization of Rare-Cell Silhouettes (SCISSORS) in single-cell RNA-sequencing. *Bioinformatics*.
 
 ## Execution
 
@@ -276,7 +455,7 @@ The experiment identifier is constructed as `{Celltype}.{PrecRare}.{DatasetID}`.
 Run the following command from the project root directory to execute aKNNO.
 
 ```bash
-Rscript code/run_methods/run_aKNNO.R PBMC3k Naive 0.05 1
+Rscript code/03_run_methods/run_aKNNO_benchmarkdata.R PBMC3k Naive 0.05 1
 ```
 
 This example corresponds to the first downsampling replicate of the PBMC3k dataset with naive CD4 T cells as the target population at a rare-cell proportion of 5%.
