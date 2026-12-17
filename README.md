@@ -94,13 +94,36 @@ Wegmann et al. (2019). CellSIUS provides sensitive and specific detection of rar
 
 ### 3 CIARA
 
+- GitHub repository: https://github.com/ScialdoneLab/CIARA
+- Script: `code/03_run_methods/run_CIARA_benchmarkdata.R`
+
 #### Software dependencies
 
+- R (>= 4.0)
+- Seurat (>= 4.0)
+- Biobase
+- ggplot2
+- ggraph
+- magrittr
+- BiocManager (for installation)
 
 #### Installation
 
+Install the required R packages from CRAN.
+
+```r
+install.packages(c("Seurat", "ggplot2", "ggraph", "magrittr", "BiocManager"))
+```
+
+Install CIARA from CRAN.
+
+```r
+install.packages("CIARA")
+```
 
 #### Reference
+
+Lubatti et al. (2023). CIARA: a cluster-independent algorithm for identifying markers of rare cell types from single-cell sequencing data. *Development*.
 
 ### 4 EDGE
 
