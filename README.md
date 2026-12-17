@@ -18,7 +18,7 @@ Installation instructions and software dependencies for each method are provided
 ### 1 aKNNO
 
 - GitHub repository: https://github.com/liuqivandy/aKNNO
-- Script: `code/03_run_methods/run_aKNNO.R`
+- Script: `code/03_run_methods/run_aKNNO_benchmarkdata.R`
 
 #### Software dependencies
 
