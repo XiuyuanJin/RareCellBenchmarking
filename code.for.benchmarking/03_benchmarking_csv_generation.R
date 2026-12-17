@@ -2,7 +2,7 @@ library(Seurat)
 
 setwd("/home/jinxiuyuan/Proj_scCellFishing/")
 
-tasks <- read.table("code/BenchmarkingData/benchmarking/benchmark_tasks.txt", header = TRUE, stringsAsFactors = FALSE)
+tasks <- read.table("benchmark_tasks.txt", header = TRUE, stringsAsFactors = FALSE)
 
 for (j in seq_len(nrow(tasks))) {
   
