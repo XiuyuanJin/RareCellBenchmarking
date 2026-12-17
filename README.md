@@ -40,16 +40,6 @@ Install aKNNO from its official GitHub repository.
 devtools::install_github("liuqivandy/aKNNO")
 ```
 
-Verify the installation.
-
-```r
-library(aKNNO)
-library(Seurat)
-
-packageVersion("aKNNO")
-packageVersion("Seurat")
-```
-
 #### Reference
 
 Li et al. (2024). aKNNO: single-cell and spatial transcriptomics clustering with an optimized adaptive k-nearest neighbor graph. Genome Biology.
