@@ -52,14 +52,45 @@ Li et al. (2024). aKNNO: single-cell and spatial transcriptomics clustering with
 
 ### 2 CellSIUS
 
+- GitHub repository: https://github.com/Novartis/CellSIUS
+- Script: `code/03_run_methods/run_CellSIUS_benchmarkdata.R`
+
 #### Software dependencies
 
+- R (>= 3.4.2)
+- Seurat
+- Ckmeans.1d.dp
+- data.table
+- igraph
+- ggplot2
+- RColorBrewer
+- Rcpp
+- devtools (for installation)
+- MCL (Markov Cluster Algorithm)
 
 #### Installation
 
+Install the required R packages from CRAN.
+
+```r
+install.packages(c("Seurat", "Ckmeans.1d.dp", "data.table", "igraph", "ggplot2", "RColorBrewer", "Rcpp", "devtools"))
+```
+
+Install CellSIUS from its official GitHub repository.
+
+```r
+devtools::install_github("Novartis/CellSIUS")
+```
+
+Install MCL using the following command.
+
+```bash
+sudo apt-get install mcl
+```
 
 #### Reference
 
+Wegmann et al. (2019). CellSIUS provides sensitive and specific detection of rare cell populations from complex single-cell RNA-seq data. *Genome Biology*.
 
 ### 3 CIARA
 
