@@ -29,7 +29,6 @@ Installation instructions and software dependencies for each method are provided
 - dplyr
 - tidyr
 - RANN
-- devtools (for installation)
 
 #### Installation
 
@@ -65,7 +64,6 @@ Li et al. (2024). aKNNO: single-cell and spatial transcriptomics clustering with
 - ggplot2
 - RColorBrewer
 - Rcpp
-- devtools (for installation)
 - MCL (Markov Cluster Algorithm)
 
 #### Installation
@@ -105,7 +103,6 @@ Wegmann et al. (2019). CellSIUS provides sensitive and specific detection of rar
 - ggplot2
 - ggraph
 - magrittr
-- BiocManager (for installation)
 
 #### Installation
 
@@ -127,23 +124,75 @@ Lubatti et al. (2023). CIARA: a cluster-independent algorithm for identifying ma
 
 ### 4 EDGE
 
+- GitHub repository: https://github.com/shawnstat/EDGE
+- Script: `code/03_run_methods/run_EDGE_benchmarkdata.R`
+- 
 #### Software dependencies
 
-
+- R
+- Seurat
+- RSpectra
+- splatter
+- umap
+- Rtsne
+- dplyr
+- FNN
+- igraph
+  
 #### Installation
 
+Install the required R packages from CRAN.
+
+```r
+install.packages(c("Seurat", "RSpectra", "umap", "Rtsne", "dplyr", "FNN", "igraph", "BiocManager", "devtools"))
+```
+
+Install EDGE from its official GitHub repository.
+
+```r
+devtools::install_github("shawnstat/EDGE")
+```
 
 #### Reference
+
+Sun et al. (2020). Ensemble dimensionality reduction and feature gene extraction for single-cell RNA-seq data. *Nature Communications*.
 
 ### 5 GiniClust3
 
+- GitHub repository: https://github.com/rdong08/GiniClust3
+- Script: `code/03_run_methods/run_GiniClust3_benchmarkdata.py`
+
 #### Software dependencies
 
+- Python 3.9 (used in this benchmark)
+- numpy
+- pandas
+- scipy
+- scikit-learn
+- statsmodels
+- anndata
+- scanpy
+- igraph
+- louvain
+- leidenalg
 
 #### Installation
 
+Install the required Python packages using pip.
+
+```bash
+python pip install numpy pandas scipy scikit-learn statsmodels anndata scanpy igraph louvain leidenalg
+```
+
+Install GiniClust3 from PyPI.
+
+```bash
+python pip install giniclust3
+```
 
 #### Reference
+
+Dong and Yuan (2020). GiniClust3: a fast and memory-efficient tool for rare cell type identification. *BMC Bioinformatics*.
 
 ### 6 RaceID2
 
