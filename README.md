@@ -15,7 +15,7 @@ For detailed installation instructions for each rare cell detection method, plea
 
 ### 1 aKNNO
 - GitHub repository: https://github.com/liuqivandy/aKNNO
-- Script: `code/run_methods/run_aKNNO.R`
+- Script: `code/03_run_methods/run_aKNNO.R`
 
 #### Software dependencies
 - R (>= 4.0)
