@@ -13,7 +13,7 @@ import scCAD
 
 SampleID, Celltype, PrecRare, DatasetID = sys.argv[1:]
 experimentID = f"{Celltype}.{PrecRare}.{DatasetID}"
-h = 0.01
+h = float(sys.argv[5])
 
 csv_file = f"{project}/data/{SampleID}/{experimentID}.seurat.obj.csv"
 save_path = f"{project}/output/{SampleID}/scCAD_{h:.2f}/"
