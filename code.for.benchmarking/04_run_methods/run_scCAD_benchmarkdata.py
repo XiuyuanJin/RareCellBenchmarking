@@ -11,9 +11,9 @@ project = "/home/jinxiuyuan/Proj_scCellFishing"
 sys.path.append(f"{project}/software/scCAD")
 import scCAD
 
-SampleID, Celltype, PrecRare, DatasetID = sys.argv[1:]
+SampleID, Celltype, PrecRare, DatasetID = sys.argv[1:5]
+h = float(sys.argv[5]) if len(sys.argv) > 5 else 0.01
 experimentID = f"{Celltype}.{PrecRare}.{DatasetID}"
-h = float(sys.argv[5])
 
 csv_file = f"{project}/data/{SampleID}/{experimentID}.seurat.obj.csv"
 save_path = f"{project}/output/{SampleID}/scCAD_{h:.2f}/"
