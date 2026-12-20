@@ -18,7 +18,7 @@ Installation instructions and software dependencies for each method are provided
 ### 1. aKNNO
 
 - GitHub repository: https://github.com/liuqivandy/aKNNO
-- Script: `code/04_run_methods/run_aKNNO_benchmarkdata.R`
+- Script: `code.for.benchmarking/04_run_methods/run_aKNNO_benchmarkdata.R`
 
 #### Software dependencies
 
@@ -52,7 +52,7 @@ Li et al. (2024). aKNNO: single-cell and spatial transcriptomics clustering with
 ### 2. CellSIUS
 
 - GitHub repository: https://github.com/Novartis/CellSIUS
-- Script: `code/04_run_methods/run_CellSIUS_benchmarkdata.R`
+- Script: `code.for.benchmarking/04_run_methods/run_CellSIUS_benchmarkdata.R`
 
 #### Software dependencies
 
@@ -93,7 +93,7 @@ Wegmann et al. (2019). CellSIUS provides sensitive and specific detection of rar
 ### 3. CIARA
 
 - GitHub repository: https://github.com/ScialdoneLab/CIARA
-- Script: `code/04_run_methods/run_CIARA_benchmarkdata.R`
+- Script: `code.for.benchmarking/04_run_methods/run_CIARA_benchmarkdata.R`
 
 #### Software dependencies
 
@@ -125,7 +125,7 @@ Lubatti et al. (2023). CIARA: a cluster-independent algorithm for identifying ma
 ### 4. EDGE
 
 - GitHub repository: https://github.com/shawnstat/EDGE
-- Script: `code/04_run_methods/run_EDGE_benchmarkdata.R`
+- Script: `code.for.benchmarking/04_run_methods/run_EDGE_benchmarkdata.R`
 
 #### Software dependencies
 
@@ -160,7 +160,7 @@ Sun et al. (2020). Ensemble dimensionality reduction and feature gene extraction
 ### 5. GiniClust3
 
 - GitHub repository: https://github.com/rdong08/GiniClust3
-- Script: `code/04_run_methods/run_GiniClust3_benchmarkdata.py`
+- Script: `code.for.benchmarking/04_run_methods/run_GiniClust3_benchmarkdata.py`
 
 #### Software dependencies
 
@@ -197,7 +197,7 @@ Dong and Yuan (2020). GiniClust3: a fast and memory-efficient tool for rare cell
 ### 6. RaceID2
 
 - GitHub repository: https://github.com/dgrun/StemID
-- Script: `code/04_run_methods/run_RaceID2_benchmarkdata.R`
+- Script: `code.for.benchmarking/04_run_methods/run_RaceID2_benchmarkdata.R`
 
 #### Software dependencies
 
@@ -244,7 +244,7 @@ Grün et al. (2016). De Novo Prediction of Stem Cell Identity using Single-Cell 
 ### 7. RaceID3
 
 - GitHub repository: https://github.com/dgrun/RaceID3_StemID2
-- Script: `code/04_run_methods/run_RaceID3_benchmarkdata.R`
+- Script: `code.for.benchmarking/04_run_methods/run_RaceID3_benchmarkdata.R`
 
 #### Software dependencies
 
@@ -295,7 +295,7 @@ Herman et al. (2018). FateID infers cell fate bias in multipotent progenitors fr
 ### 8. RareQ
 
 - GitHub repository: https://github.com/fabotao/RareQ
-- Script: `code/04_run_methods/run_RareQ_benchmarkdata.R`
+- Script: `code.for.benchmarking/04_run_methods/run_RareQ_benchmarkdata.R`
 
 #### Software dependencies
 
@@ -326,7 +326,7 @@ Fa et al. (2026). Cell neighborhood topology directs rare cell population identi
 ### 9. SCA
 
 - GitHub repository: https://github.com/bendemeo/shannonca
-- Script: `code/04_run_methods/run_SCA_benchmarkdata.py`
+- Script: `code.for.benchmarking/04_run_methods/run_SCA_benchmarkdata.py`
 
 #### Software dependencies
 
@@ -363,7 +363,7 @@ DeMeo and Berger (2023). SCA: recovering single-cell heterogeneity through infor
 ### 10. scCAD
 
 - GitHub repository: https://github.com/xuyp-csu/scCAD
-- Script: `code/04_run_methods/run_scCAD_benchmarkdata.py`
+- Script: `code.for.benchmarking/04_run_methods/run_scCAD_benchmarkdata.py`
 
 #### Software dependencies
 
@@ -408,7 +408,7 @@ Xu et al. (2024). scCAD: Cluster decomposition-based anomaly detection for rare 
 ### 11. SCISSORS
 
 - GitHub repository: https://github.com/jr-leary7/SCISSORS
-- Script: `code/04_run_methods/run_SCISSORS_benchmarkdata.R`
+- Script: `code.for.benchmarking/04_run_methods/run_SCISSORS_benchmarkdata.R`
 
 #### Software dependencies
 
@@ -464,7 +464,7 @@ The experiment identifier is constructed as `{Celltype}.{PrecRare}.{DatasetID}`.
 Run the following command from the project root directory to execute aKNNO.
 
 ```bash
-Rscript code/04_run_methods/run_aKNNO_benchmarkdata.R PBMC3k Naive 0.05 1
+Rscript code.for.benchmarking/04_run_methods/run_aKNNO_benchmarkdata.R PBMC3k Naive 0.05 1
 ```
 
 This example corresponds to the first downsampling replicate of the PBMC3k dataset with naive CD4 T cells as the target population at a rare-cell proportion of 5%.
