@@ -2,6 +2,7 @@ setwd("/home/jinxiuyuan/Proj_scCellFishing/")
 
 library(RareQ)
 library(Seurat)
+library(dplyr)
 
 args <- commandArgs(trailingOnly = TRUE)
 
