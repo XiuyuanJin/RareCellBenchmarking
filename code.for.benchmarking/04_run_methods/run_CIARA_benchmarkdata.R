@@ -1,7 +1,9 @@
 setwd("/home/jinxiuyuan/Proj_scCellFishing/")
 
 library(CIARA)
+library(data.table)
 library(Seurat)
+library(dplyr)
 
 args <- commandArgs(trailingOnly = TRUE)
 
