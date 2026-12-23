@@ -1,6 +1,8 @@
 setwd('/home/jinxiuyuan/Proj_scCellFishing/')
 
 source("software/RaceID3_StemID2-master/RaceID3_StemID2_class.R")
+library(dplyr)
+library(data.table)
 library(Seurat)
 
 args <- commandArgs(trailingOnly = TRUE)
