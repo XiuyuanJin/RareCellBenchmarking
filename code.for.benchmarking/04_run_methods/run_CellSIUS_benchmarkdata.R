@@ -3,6 +3,7 @@ setwd("/home/jinxiuyuan/Proj_scCellFishing/")
 library(CellSIUS)
 library(Seurat)
 library(dplyr)
+library(data.table)
 
 args <- commandArgs(trailingOnly = TRUE)
 
