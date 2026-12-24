@@ -32,21 +32,24 @@ strategy_labels <- c(
 )
 
 
-load("/home/jinxiuyuan/Proj_scCellFishing/RareAtlas/dataset/FetalLung_2024NC_Wong/data.rds")
-samplename           <- data$sample_name %>% table %>% names 
-DefaultAssay(data)   <- "RNA"
+meta_data <- readRDS("/data/Figure6_metadata.rds")
+extra <- readRDS("/data/Figure6_extra.rds")
 
-base_dir <- "/home/jinxiuyuan/Proj_scCellFishing/RareAtlas/output/FetalLung_2024NC_Wong"
+samplename <- names(table(meta_data$sample_name))
+sample_i <- extra$sample_id
+
+base_dir <- "/data"
+methods <- c("aKNNO", "RareQ", "CellSIUS")
 
 read_one_sample <- function(sample_id) {
   
-  finalclusters_aKNNO <- read.table(paste0(base_dir,"/aKNNO/FetalLung_2024NC_Wong_",sample_id,"_aKNNO_finalcluster.txt"),
+  finalclusters_aKNNO <- read.table(paste0(base_dir,"/Figure6_aKNNO/FetalLung_2024NC_Wong_",sample_id,"_aKNNO_finalcluster.txt"),
                                     sep = ",", header = TRUE, row.names = 1, stringsAsFactors = FALSE)
   
-  finalclusters_RareQ <- read.table(paste0(base_dir,"/RareQ/FetalLung_2024NC_Wong_",sample_id,"_RareQ_finalcluster.txt"),
+  finalclusters_RareQ <- read.table(paste0(base_dir,"/Figure6_RareQ/FetalLung_2024NC_Wong_",sample_id,"_RareQ_finalcluster.txt"),
                                     sep = ",", header = TRUE, row.names = 1, stringsAsFactors = FALSE)
   
-  finalclusters_CellSIUS <- read.table(paste0(base_dir,"/CellSIUS/FetalLung_2024NC_Wong_",sample_id,"_CellSIUS_finalcluster.txt"),
+  finalclusters_CellSIUS <- read.table(paste0(base_dir,"/Figure6_CellSIUS/FetalLung_2024NC_Wong_",sample_id,"_CellSIUS_finalcluster.txt"),
                                        sep = ",", header = TRUE, row.names = 1, stringsAsFactors = FALSE)
   
   cell_id <- rownames(finalclusters_aKNNO)
@@ -187,7 +190,7 @@ ensemble_long <- ensemble_vote %>%
 
 min_cells <- 3
 
-truth <- data[[]] %>%
+truth <- meta_data %>%
   rownames_to_column("cell_id") %>%
   transmute(
     cell_id = as.character(cell_id),
@@ -363,33 +366,21 @@ make_metric_boxplot <- function(metric_name, add_wilcox = FALSE) {
 
 p1 <- make_metric_boxplot("precision", add_wilcox = TRUE)
 p1
-ggsave(p1, filename = "Fig6a.precision.0.01.sig.pdf",width= 7, height= 4.5, units='in')
+ggsave(p1, filename = "/results/Fig6a.precision.0.01.sig.pdf",width= 7, height= 4.5, units='in')
 
 p2 <- make_metric_boxplot("recall", add_wilcox = TRUE)
 p2
-ggsave(p2, filename = "FigS12a.recall.0.01.sig.pdf",width= 7, height= 4.5, units='in')
+ggsave(p2, filename = "/results/FigS12a.recall.0.01.sig.pdf",width= 7, height= 4.5, units='in')
 
 
 ## =========================
 ## Figure 6c ----
 ## =========================
-sample_i <- samplename[9]  #9 28
-
 high_conf_cells <- ensemble_vote %>%
   filter(sample == sample_i, three_intersection) %>%
   pull(cell_id)
-length(high_conf_cells)
 
-rare_obj <- subset(data, cells = high_conf_cells)
-DefaultAssay(rare_obj) <- "RNA"
-
-rare_obj <- NormalizeData(rare_obj, verbose = FALSE)
-rare_obj <- FindVariableFeatures(rare_obj, selection.method = "vst", nfeatures = 2000, verbose = FALSE)
-rare_obj <- ScaleData(rare_obj, features = VariableFeatures(rare_obj), verbose = FALSE)
-rare_obj <- RunPCA(rare_obj, features = VariableFeatures(rare_obj), npcs = 30, verbose = FALSE)
-rare_obj <- FindNeighbors(rare_obj)
-rare_obj <- FindClusters(rare_obj, algorithm = 1, verbose = FALSE)
-rare_obj <- RunUMAP(rare_obj, dims = 1:30, verbose = FALSE)
+ids <- extra$coords$cell_id
 
 celltype_cols <- c(
   "aM-like cells"                       = "#D9485F",
@@ -439,28 +430,17 @@ sample_clusters <- cluster_wide %>%
   filter(sample == sample_i) %>%
   transmute(cell_id, aKNNO = aKNNO_cluster, RareQ = RareQ_cluster, CellSIUS = CellSIUS_cluster)
 
-idx <- match(colnames(rare_obj), sample_clusters$cell_id)
+cluster_df <- sample_clusters[match(ids, sample_clusters$cell_id), , drop = FALSE]
 
-cluster_df <- sample_clusters[idx, ]
-consensus_result <- consensus_clustering(cluster_df)
+rare_meta <- extra$coords
+rare_meta$consensus_cluster <- factor(consensus_clustering(cluster_df)$consensus_cluster)
+rare_meta$seurat_clusters <- factor(rare_meta$seurat_clusters)
 
-rare_obj$consensus_cluster <- factor(consensus_result$consensus_cluster)
-
-umap_xy <- as.data.frame(Embeddings(rare_obj, reduction = "umap"))
-colnames(umap_xy)[1:2] <- c("UMAP_1", "UMAP_2")
-
-umap_df <- umap_xy %>%
-  rownames_to_column("cell_id") %>%
-  left_join(
-    rare_obj[[]] %>%
-      rownames_to_column("cell_id") %>%
-      dplyr::select(cell_id, consensus_cluster, seurat_clusters, all_cell_type),
-    by = "cell_id"
-  ) %>%
+umap_df <- rare_meta %>%
   left_join(
     truth %>%
       filter(sample == sample_i) %>%
-      dplyr::select(cell_id, true_rare_cell),
+      dplyr::select(cell_id, all_cell_type, true_rare_cell),
     by = "cell_id"
   ) %>%
   mutate(Plot_celltype = if_else(true_rare_cell, as.character(all_cell_type), "Non-rare"))
@@ -481,7 +461,7 @@ p3 <- ggplot(umap_df, aes(x = UMAP_1, y = UMAP_2)) +
         legend.text = element_text(size = 9))
 
 p3
-ggsave("Fig.6c.consensus_umap.pdf", plot = p3, width = 7, height = 4, units = "in")
+ggsave("/results/Fig.6c.consensus_umap.pdf", plot = p3, width = 7, height = 4, units = "in")
 
 
 ## =========================
@@ -507,7 +487,7 @@ p4 <- ggplot(consensus_annotation,
         legend.text = element_text(size = 9))
 
 p4
-ggsave("Fig.6d.consensus_composition.pdf", plot = p4, width = 12, height = 4.5, units = "in")
+ggsave("/results/Fig.6d.consensus_composition.pdf", plot = p4, width = 12, height = 4.5, units = "in")
 
 
 ## =========================
@@ -524,7 +504,7 @@ p5 <- ggplot(umap_df, aes(x = UMAP_1, y = UMAP_2)) +
         legend.title = element_text(size = 11),
         legend.text = element_text(size = 9))
 p5
-ggsave(p5, filename = "FigS12d_1.p_umap_louvain.pdf",width= 7, height= 4, units='in')
+ggsave(p5, filename = "/results/FigS12d_1.p_umap_louvain.pdf",width= 7, height= 4, units='in')
 
 
 ## =========================
@@ -551,7 +531,7 @@ p6 <- ggplot(cluster_annotation,aes(x = seurat_clusters, y = prop, fill = Plot_c
         legend.title = element_text(size = 11),
         legend.text = element_text(size = 9))
 p6
-ggsave(p6, filename = "FigS12d_2.p_composition_louvain.pdf",width= 12, height= 4.5, units='in')
+ggsave(p6, filename = "/results/FigS12d_2.p_composition_louvain.pdf",width= 12, height= 4.5, units='in')
 
 
 ## =========================
@@ -559,16 +539,15 @@ ggsave(p6, filename = "FigS12d_2.p_composition_louvain.pdf",width= 12, height= 4
 ## =========================
 marker_gene <- "CCL3"
 
-sample_meta <- data[[]] %>%
+sample_meta <- meta_data %>%
   rownames_to_column("cell_id") %>%
   filter(sample_name == sample_i)
 
-cluster0_cells <- rare_obj[[]] %>%
-  rownames_to_column("cell_id") %>%
+cluster0_cells <- rare_meta %>%
   filter(seurat_clusters == 0) %>%
   pull(cell_id)
 
-expr_df <- FetchData(data, vars = marker_gene, cells = sample_meta$cell_id) %>%
+expr_df <- extra$expr[sample_meta$cell_id, marker_gene, drop = FALSE] %>%
   rownames_to_column("cell_id")
 
 am_df <- sample_meta %>%
@@ -621,14 +600,13 @@ p7 <- ggplot(plot_marker, aes(x = Group, y = .data[[marker_gene]], fill = Group)
         axis.text.x = element_text(size = 11, color = "black"),
         axis.text.y = element_text(size = 10, color = "black"))
 p7
-ggsave(p7, filename = "FigS12e_1.p_marker_C0.pdf",width= 6, height= 4, units='in')
+ggsave(p7, filename = "/results/FigS12e_1.p_marker_C0.pdf",width= 6, height= 4, units='in')
 
 
 ## =========================
 ## Figure 6e_1
 ## =========================
-cluster1_cells <- rare_obj[[]] %>%
-  rownames_to_column("cell_id") %>%
+cluster1_cells <- rare_meta %>%
   filter(as.character(consensus_cluster) == "1") %>%
   pull(cell_id)
 
@@ -670,7 +648,7 @@ p8 <- ggplot(plot_marker_consensus, aes(x = Group, y = .data[[marker_gene]], fil
         axis.text.x = element_text(size = 11, color = "black"),
         axis.text.y = element_text(size = 10, color = "black"))
 p8
-ggsave("Fig6e.p_marker_consensus_C1.pdf", plot = p8, width = 6, height = 4, units = "in")
+ggsave("/results/Fig6e.p_marker_consensus_C1.pdf", plot = p8, width = 6, height = 4, units = "in")
 
 
 ## =========================
@@ -678,16 +656,15 @@ ggsave("Fig6e.p_marker_consensus_C1.pdf", plot = p8, width = 6, height = 4, unit
 ## =========================
 marker_gene <- "PPBP"
 
-sample_meta <- data[[]] %>%
+sample_meta <- meta_data %>%
   rownames_to_column("cell_id") %>%
   filter(sample_name == sample_i)
 
-cluster1_cells <- rare_obj[[]] %>%
-  rownames_to_column("cell_id") %>%
+cluster1_cells <- rare_meta %>%
   filter(seurat_clusters == 1) %>%
   pull(cell_id)
 
-expr_df <- FetchData(data, vars = marker_gene, cells = sample_meta$cell_id) %>%
+expr_df <- extra$expr[sample_meta$cell_id, marker_gene, drop = FALSE] %>%
   rownames_to_column("cell_id")
 
 nrgn_df <- sample_meta %>%
@@ -740,14 +717,13 @@ p9 <- ggplot(plot_marker, aes(x = Group, y = .data[[marker_gene]], fill = Group)
         axis.text.x = element_text(size = 11, color = "black"),
         axis.text.y = element_text(size = 10, color = "black"))
 p9
-ggsave(p9, filename = "FigS12e_2.p_marker_C1.pdf",width= 6, height= 4, units='in')
+ggsave(p9, filename = "/results/FigS12e_2.p_marker_C1.pdf",width= 6, height= 4, units='in')
 
 
 ## =========================
 ## Figure 6e_2
 ## =========================
-cluster2_cells <- rare_obj[[]] %>%
-  rownames_to_column("cell_id") %>%
+cluster2_cells <- rare_meta %>%
   filter(as.character(consensus_cluster) == "2") %>%
   pull(cell_id)
 
@@ -789,7 +765,7 @@ p10 <- ggplot(plot_marker_consensus, aes(x = Group, y = PPBP, fill = Group)) +
         axis.text.x = element_text(size = 11, color = "black"),
         axis.text.y = element_text(size = 10, color = "black"))
 p10
-ggsave("Fig6e.p_marker_consensus_C2.pdf", plot = p10, width = 6, height = 4, units = "in")
+ggsave("/results/Fig6e.p_marker_consensus_C2.pdf", plot = p10, width = 6, height = 4, units = "in")
 
 
 ## =========================
@@ -797,16 +773,15 @@ ggsave("Fig6e.p_marker_consensus_C2.pdf", plot = p10, width = 6, height = 4, uni
 ## =========================
 marker_gene <- "COL2A1"
 
-sample_meta <- data[[]] %>%
+sample_meta <- meta_data %>%
   rownames_to_column("cell_id") %>%
   filter(sample_name == sample_i)
 
-cluster3_cells <- rare_obj[[]] %>%
-  rownames_to_column("cell_id") %>%
+cluster3_cells <- rare_meta %>%
   filter(seurat_clusters == 3) %>%
   pull(cell_id)
 
-expr_df <- FetchData(data, vars = marker_gene, cells = sample_meta$cell_id) %>%
+expr_df <- extra$expr[sample_meta$cell_id, marker_gene, drop = FALSE] %>%
   rownames_to_column("cell_id")
 
 chondrocyte_df <- sample_meta %>%
@@ -860,14 +835,13 @@ p11 <- ggplot(plot_marker, aes(x = Group, y = .data[[marker_gene]], fill = Group
         axis.text.y = element_text(size = 10, color = "black"))
     
 p11
-ggsave(p11, filename = "FigS12e_3.p_marker_C3.pdf",width= 6, height= 4, units='in')
+ggsave(p11, filename = "/results/FigS12e_3.p_marker_C3.pdf",width= 6, height= 4, units='in')
 
 
 ## =========================
 ## Figure 6e_3
 ## =========================
-cluster4_cells <- rare_obj[[]] %>%
-  rownames_to_column("cell_id") %>%
+cluster4_cells <- rare_meta %>%
   filter(as.character(consensus_cluster) == "4") %>%
   pull(cell_id)
 
@@ -909,7 +883,7 @@ p12 <- ggplot(plot_marker_consensus, aes(x = Group, y = COL2A1, fill = Group)) +
         axis.text.x = element_text(size = 11, color = "black"),
         axis.text.y = element_text(size = 10, color = "black"))
 p12
-ggsave("Fig6e.COL2A1_consensus_C4.pdf", plot = p12, width = 6, height = 4, units = "in")
+ggsave("/results/Fig6e.COL2A1_consensus_C4.pdf", plot = p12, width = 6, height = 4, units = "in")
 
 
 ## =========================
@@ -917,16 +891,15 @@ ggsave("Fig6e.COL2A1_consensus_C4.pdf", plot = p12, width = 6, height = 4, units
 ## =========================
 marker_gene <- "S100B"
 
-sample_meta <- data[[]] %>%
+sample_meta <- meta_data %>%
   rownames_to_column("cell_id") %>%
   filter(sample_name == sample_i)
 
-cluster4_cells <- rare_obj[[]] %>%
-  rownames_to_column("cell_id") %>%
+cluster4_cells <- rare_meta %>%
   filter(seurat_clusters == 4) %>%
   pull(cell_id)
 
-expr_df <- FetchData(data, vars = marker_gene, cells = sample_meta$cell_id) %>%
+expr_df <- extra$expr[sample_meta$cell_id, marker_gene, drop = FALSE] %>%
   rownames_to_column("cell_id")
 
 schwann_df <- sample_meta %>%
@@ -982,14 +955,13 @@ p13 <- ggplot(plot_marker, aes(x = Group, y = .data[[marker_gene]], fill = Group
   )
 
 p13
-ggsave(p13, filename = "FigS12e_4.p_marker_C4.pdf",width= 6, height= 4, units='in')
+ggsave(p13, filename = "/results/FigS12e_4.p_marker_C4.pdf",width= 6, height= 4, units='in')
 
 
 ## =========================
 ## Figure 6e_4
 ## =========================
-consensus3_cells <- rare_obj[[]] %>%
-  rownames_to_column("cell_id") %>%
+consensus3_cells <- rare_meta %>%
   filter(as.character(consensus_cluster) == "3") %>%
   pull(cell_id)
 
@@ -1032,7 +1004,7 @@ p14 <- ggplot(plot_marker_consensus, aes(x = Group, y = S100B, fill = Group)) +
         axis.text.y = element_text(size = 10, color = "black"))
 
 p14
-ggsave("Fig6e.S100B_consensus_C3.pdf", plot = p14, width = 6, height = 4, units = "in")
+ggsave("/results/Fig6e.S100B_consensus_C3.pdf", plot = p14, width = 6, height = 4, units = "in")
 
 
 ## =========================
@@ -1040,18 +1012,16 @@ ggsave("Fig6e.S100B_consensus_C3.pdf", plot = p14, width = 6, height = 4, units 
 ## =========================
 marker_gene <- "PPBP"
 
-sample_meta <- data[[]] %>%
+sample_meta <- meta_data %>%
   as.data.frame() %>%
   rownames_to_column("cell_id") %>%
   filter(sample_name == sample_i)
 
-cluster5_cells <- rare_obj[[]] %>%
-  as.data.frame() %>%
-  rownames_to_column("cell_id") %>%
+cluster5_cells <- rare_meta %>%
   filter(seurat_clusters == 5) %>%
   pull(cell_id)
 
-expr_df <- FetchData(data, vars = marker_gene, cells = sample_meta$cell_id) %>%
+expr_df <- extra$expr[sample_meta$cell_id, marker_gene, drop = FALSE] %>%
   rownames_to_column("cell_id")
 
 nrgn_df <- sample_meta %>%
@@ -1107,5 +1077,4 @@ p15 <- ggplot(plot_marker, aes(x = Group, y = .data[[marker_gene]], fill = Group
   )
 
 p15
-ggsave(p15, filename = "FigS12e_5.p_marker_C5.pdf",width= 6, height= 4, units='in')
-
+ggsave(p15, filename = "/results/FigS12e_5.p_marker_C5.pdf",width= 6, height= 4, units='in')
