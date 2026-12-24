@@ -289,6 +289,7 @@ make_metric_boxplot <- function(metric_name, add_wilcox = FALSE) {
       )
     }) %>%
       mutate(
+        p.adj = p.adjust(p, method = "BH"),
         p.signif = case_when(
           p < 0.001 ~ "***",
           p < 0.01  ~ "**",
